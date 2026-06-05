@@ -1,0 +1,204 @@
+.contact {
+  background: var(--bg-secondary);
+}
+
+.contact__actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto 40px;
+}
+
+.contact__action--resume {
+  border-color: var(--border-accent);
+}
+
+.contact__action {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.contact__action:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+.contact__action--primary {
+  border-color: var(--border-accent);
+  background: linear-gradient(135deg, var(--accent-dim), rgba(61, 220, 132, 0.05));
+}
+
+.contact__action strong {
+  display: block;
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.contact__action small {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.contact__action-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contact__text {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.contact__details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.contact__details li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.contact__details span:not(.contact__label) {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.contact__social {
+  display: flex;
+  gap: 12px;
+}
+
+.contact__social-link {
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-full);
+  background: var(--accent-dim);
+  transition: background var(--transition), transform var(--transition);
+}
+
+.contact__social-link:hover {
+  background: rgba(61, 220, 132, 0.25);
+  transform: translateY(-2px);
+}
+
+.contact__form {
+  padding: 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.contact__form-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.contact__field {
+  margin-bottom: 18px;
+}
+
+.contact__field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.contact__field input,
+.contact__field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  resize: vertical;
+}
+
+.contact__field input::placeholder,
+.contact__field textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.contact__field input:focus,
+.contact__field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.contact__form-hint {
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.contact__success {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--accent);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .contact__layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .contact__actions {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .contact__actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact__action--resume {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,76 @@
+.section-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+}
+
+.section-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.section-nav__dot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 32px;
+  height: 20px;
+  padding: 0;
+}
+
+.section-nav__indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.4;
+  transition: transform var(--transition), background var(--transition), opacity var(--transition), width var(--transition);
+}
+
+.section-nav__dot:hover .section-nav__indicator,
+.section-nav__dot:focus-visible .section-nav__indicator {
+  opacity: 0.8;
+  background: var(--text-secondary);
+  transform: scale(1.15);
+}
+
+.section-nav__dot--active .section-nav__indicator {
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.section-nav__tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.section-nav__dot:hover .section-nav__tooltip,
+.section-nav__dot:focus-visible .section-nav__tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1024px) {
+  .section-nav {
+    display: none;
+  }
+}
